@@ -7,9 +7,13 @@ const connectDB = async () => {
       return;
     }
 
-    // Connection already being established
+    // Connection already in progress
     if (mongoose.connection.readyState === 2) {
       return;
+    }
+
+    if (!process.env.MONGO_URI) {
+      throw new Error("MONGO_URI is missing");
     }
 
     const conn = await mongoose.connect(process.env.MONGO_URI);

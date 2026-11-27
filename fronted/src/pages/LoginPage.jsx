@@ -16,6 +16,7 @@ function LoginPage() {
             Login to your ProteinDekho account
           </p>
         </div>
+        
 
         {/* Login Form */}
         <LoginForm />

@@ -88,7 +88,13 @@ function Header() {
               Smart Nutrition Guide
             </p>
           </div>
-
+<Link
+  to="/ai"
+  className="inline-flex items-center gap-2 rounded-xl border border-emerald-600 bg-white px-5 py-3 text-sm font-semibold text-emerald-700 hover:bg-emerald-50 transition"
+>
+  <span>Ask ProteinDekho AI</span>
+  <span aria-hidden="true">✨</span>
+</Link>
         </Link>
 
         {/* Desktop Navigation */}

@@ -12,6 +12,7 @@ import HomePage from "./pages/HomePage";
 import NutritionProfilePage from "./pages/NutritionProfilePage";
 import DashboardPage from "./pages/DashboardPage";
 import DailyTrackerPage from "./pages/DailyTrackerPage";
+import AiMealPage from "./pages/AiMealPage";
 function App() {
   return (
     <BrowserRouter>
@@ -65,6 +66,7 @@ function App() {
   path="/daily-tracker"
   element={<DailyTrackerPage />}
 />
+<Route path="/ai" element={<AiMealPage />} />
       </Routes>
 
     </BrowserRouter>

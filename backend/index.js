@@ -1,3 +1,5 @@
+import path from "path";
+import { fileURLToPath } from "url";
 import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
@@ -8,14 +10,17 @@ import foodRoutes from "./routes/foodRoutes.js";
 import signupRoutes from "./routes/signupRoutes.js";
 import nutritionProfileRoutes from "./routes/nutritionProfileRoutes.js";
 import dailyLogRoutes from "./routes/dailyLogRoutes.js";
+import workoutRoutes from "./routes/workRoutes.js";
+import aiRoutes from "./routes/aiRoutes.js";
 
-dotenv.config();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+if (!process.env.VERCEL) {
+  dotenv.config({ path: path.join(__dirname, ".env") });
+}
 
 const app = express();
-
-// ==========================================
-// MIDDLEWARE
-// ==========================================
 
 app.use(
   cors({
@@ -25,43 +30,43 @@ app.use(
 
 app.use(express.json());
 
-// ==========================================
-// DATABASE
-// ==========================================
+app.use((req, res, next) => {
+  const start = Date.now();
+  console.log(`[API HIT ->] ${req.method} ${req.originalUrl}`);
+
+  res.on("finish", () => {
+    const duration = Date.now() - start;
+    console.log(
+      `[API DONE <-] ${req.method} ${req.originalUrl} | Status: ${res.statusCode} | ${duration}ms`
+    );
+  });
+
+  next();
+});
 
 connectDB();
 
-// ==========================================
-// ROUTES
-// ==========================================
-
 app.use("/api", signupRoutes);
-
 app.use("/api", foodRoutes);
-
-app.use(
-  "/api/nutrition",
-  nutritionProfileRoutes
-);
-
-app.use(
-  "/api/daily-log",
-  dailyLogRoutes
-);
-
-// ==========================================
-// TEST ROUTE
-// ==========================================
+app.use("/api/nutrition", nutritionProfileRoutes);
+app.use("/api/daily-log", dailyLogRoutes);
+app.use("/api/fitness", workoutRoutes);
+app.use("/api/ai", aiRoutes);
 
 app.get("/", (req, res) => {
   res.json({
     success: true,
     message: "ProteinDekho API is running 🚀",
+    aiConfigured: Boolean(process.env.GROQ_API_KEY?.trim()),
   });
 });
 
-// ==========================================
-// VERCEL
-// ==========================================
+const PORT = process.env.PORT || 5000;
+
+if (!process.env.VERCEL && process.env.NODE_ENV !== "production") {
+  app.listen(PORT, () => {
+    console.log(`Server is running locally on port ${PORT} 🚀`);
+  });
+}
 
 export default app;
