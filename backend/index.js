@@ -1,3 +1,4 @@
+import "dotenv/config";
 import path from "path";
 import { fileURLToPath } from "url";
 import dotenv from "dotenv";
@@ -22,9 +23,17 @@ if (!process.env.VERCEL) {
 
 const app = express();
 
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.FRONTEND_URL, // Live Vercel frontend link yahan se aayega
+].filter(Boolean);
+
 app.use(
   cors({
-    origin: "*",
+    origin: allowedOrigins,
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
 
@@ -52,6 +61,7 @@ app.use("/api/nutrition", nutritionProfileRoutes);
 app.use("/api/daily-log", dailyLogRoutes);
 app.use("/api/fitness", workoutRoutes);
 app.use("/api/ai", aiRoutes);
+
 
 app.get("/", (req, res) => {
   res.json({

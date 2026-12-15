@@ -6,29 +6,29 @@ export const loginUser = async (req, res) => {
   try {
     console.log("LOGIN BODY:", req.body);
 
-    const { phone, password } = req.body;
+    const { email, password } = req.body;
 
     // 1. Validate input
-    if (!phone || !password) {
+    if (!email || !password) {
       return res.status(400).json({
         success: false,
-        message: "Phone and password are required",
+        message: "email and password are required",
       });
     }
 
-    // 2. Clean phone
-    const cleanPhone = phone.trim();
+    // 2. Clean email
+    const cleanEmail = email.trim();
 
     // 3. Find user
     const user = await Signup.findOne({
-      phone: cleanPhone,
+      email: cleanEmail,
     });
 
-    // 4. Don't reveal whether phone exists
+    // 4. Don't reveal whether email exists
     if (!user) {
       return res.status(401).json({
         success: false,
-        message: "Invalid phone number or password",
+        message: "Invalid email or password",
       });
     }
 
@@ -41,7 +41,7 @@ export const loginUser = async (req, res) => {
     if (!isPasswordMatch) {
       return res.status(401).json({
         success: false,
-        message: "Invalid phone number or password",
+        message: "Invalid email or password",
       });
     }
 

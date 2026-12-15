@@ -5,6 +5,7 @@
 import express from "express";
 import { SignupUser } from "../controllers/signupControllers.js";
 import { loginUser } from "../controllers/loginControllers.js";
+import { VerifyOtp, ResendOtp } from "../controllers/otpController.js";
 import authMiddleware from "../middleware/authMiddleware.js";
 
 const router = express.Router();
@@ -14,6 +15,8 @@ router.post("/signup", SignupUser);
 
 // Login
 router.post("/login", loginUser);
+router.post("/verify-otp", VerifyOtp);
+router.post("/resend-otp", ResendOtp);
 
 // Verify token and get logged-in user
 router.get("/me", authMiddleware, (req, res) => {

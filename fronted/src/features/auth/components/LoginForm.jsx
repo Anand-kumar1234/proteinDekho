@@ -8,7 +8,7 @@ function LoginForm() {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-    phone: "",
+    email: "",
     password: "",
   });
 
@@ -76,15 +76,15 @@ function LoginForm() {
       {/* Phone */}
       <div>
         <label className="mb-2 block text-sm font-medium text-gray-700">
-          Phone Number
+          email
         </label>
 
         <input
-          type="tel"
-          name="phone"
-          value={formData.phone}
+          type="email"
+          name="email"
+          value={formData.email}
           onChange={handleChange}
-          placeholder="Enter your phone number"
+          placeholder="Enter your email"
           className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100"
         />
       </div>
