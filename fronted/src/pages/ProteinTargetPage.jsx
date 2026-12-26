@@ -640,7 +640,7 @@ Calculated at ProteinDekho (ICMR-NIN verified)`;
                   </div>
 
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                    {results.foodSuggestions.slice(0, 6).map((food, idx) => (
+                    {(results.foodSuggestions || []).slice(0, 6).map((food, idx) => (
                       <div
                         key={idx}
                         className="flex flex-col justify-between rounded-2xl border border-slate-100 bg-slate-50 p-4 transition hover:bg-emerald-50/50 hover:border-emerald-200 gap-3"
