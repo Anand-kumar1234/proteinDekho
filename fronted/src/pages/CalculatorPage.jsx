@@ -6,6 +6,11 @@ function ProteinTargetPage() {
   const [activity, setActivity] = useState("moderate");
   const [result, setResult] = useState(null);
 
+  const getAverageProtein = (items = []) => {
+    if (!items.length) return 0;
+    return items.reduce((acc, curr) => acc + curr, 0) / items.length;
+  };
+
   const calculateProtein = () => {
     const weightValue = Number(weight);
 
